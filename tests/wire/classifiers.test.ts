@@ -163,8 +163,8 @@ describe("ClassifiersClient", () => {
                 description: "Added new document types for Q4 processing",
                 version: "draft",
                 config: {
-                    baseProcessor: "classification_standard",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -181,7 +181,10 @@ describe("ClassifiersClient", () => {
                             { start: 20, end: 30 },
                         ],
                     },
-                    parseConfig: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                    parseConfig: {
+                        chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                        useCache: true,
+                    },
                 },
                 classifierId: "cl_Xj8mK2pL9nR4vT7qY5wZ",
                 createdAt: "2024-03-21T16:45:00Z",
@@ -231,8 +234,8 @@ describe("ClassifiersClient", () => {
                 description: "Added new document types for Q4 processing",
                 version: "draft",
                 config: {
-                    baseProcessor: "classification_standard",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -262,6 +265,7 @@ describe("ClassifiersClient", () => {
                                 maxCharacters: 10000,
                             },
                         },
+                        useCache: true,
                     },
                 },
                 classifierId: "cl_Xj8mK2pL9nR4vT7qY5wZ",
@@ -458,8 +462,8 @@ describe("ClassifiersClient", () => {
                 description: "Added new document types for Q4 processing",
                 version: "draft",
                 config: {
-                    baseProcessor: "classification_standard",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -476,7 +480,10 @@ describe("ClassifiersClient", () => {
                             { start: 20, end: 30 },
                         ],
                     },
-                    parseConfig: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                    parseConfig: {
+                        chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                        useCache: true,
+                    },
                 },
                 classifierId: "cl_Xj8mK2pL9nR4vT7qY5wZ",
                 createdAt: "2024-03-21T16:45:00Z",
@@ -504,8 +511,8 @@ describe("ClassifiersClient", () => {
                 description: "Added new document types for Q4 processing",
                 version: "draft",
                 config: {
-                    baseProcessor: "classification_standard",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -535,6 +542,7 @@ describe("ClassifiersClient", () => {
                                 maxCharacters: 10000,
                             },
                         },
+                        useCache: true,
                     },
                 },
                 classifierId: "cl_Xj8mK2pL9nR4vT7qY5wZ",
@@ -659,8 +667,8 @@ describe("ClassifiersClient", () => {
                 description: "Added new document types for Q4 processing",
                 version: "draft",
                 config: {
-                    baseProcessor: "classification_standard",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -677,7 +685,10 @@ describe("ClassifiersClient", () => {
                             { start: 20, end: 30 },
                         ],
                     },
-                    parseConfig: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                    parseConfig: {
+                        chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                        useCache: true,
+                    },
                 },
                 classifierId: "cl_Xj8mK2pL9nR4vT7qY5wZ",
                 createdAt: "2024-03-21T16:45:00Z",
@@ -708,8 +719,8 @@ describe("ClassifiersClient", () => {
                 description: "Added new document types for Q4 processing",
                 version: "draft",
                 config: {
-                    baseProcessor: "classification_standard",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -739,6 +750,7 @@ describe("ClassifiersClient", () => {
                                 maxCharacters: 10000,
                             },
                         },
+                        useCache: true,
                     },
                 },
                 classifierId: "cl_Xj8mK2pL9nR4vT7qY5wZ",

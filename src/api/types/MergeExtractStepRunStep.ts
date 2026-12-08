@@ -4,5 +4,5 @@ import type * as Extend from "../index";
 
 export interface MergeExtractStepRunStep extends Extend.WorkflowStepBase {
     /** The type of workflow step. Will always be `"MERGE_EXTRACT"` for this step run type. */
-    type?: "MERGE_EXTRACT";
+    type: "MERGE_EXTRACT";
 }

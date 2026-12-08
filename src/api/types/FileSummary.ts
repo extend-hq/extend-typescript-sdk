@@ -30,6 +30,7 @@ export interface FileSummary {
      */
     parentFileId: string | null;
     metadata: Extend.FileMetadata;
+    dataRetention?: Extend.DataRetentionState;
     createdAt: Extend.CreatedAt;
     updatedAt: Extend.UpdatedAt;
 }

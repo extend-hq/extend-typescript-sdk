@@ -44,6 +44,7 @@ export interface File_ {
      */
     contents: Extend.FileContents | null;
     metadata: Extend.FileMetadata;
+    dataRetention?: Extend.DataRetentionState;
     createdAt: Extend.CreatedAt;
     updatedAt: Extend.UpdatedAt;
 }

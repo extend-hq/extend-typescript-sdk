@@ -20,4 +20,8 @@ export interface ParseRunOutputMetadata {
      * `null` when no reliable detection was possible because the document did not contain enough characters for the detector to reach a conclusion. This can happen on numeric-only documents such as ledgers or forms of bare amounts and dates. Omitted when the parse run completed before language detection was introduced.
      */
     languageDetected?: Extend.ParseRunOutputMetadataLanguageDetected | null;
+    /** Document-level output from native Word parsing, including comments and tracked changes. Only set when a Word file is parsed natively with `advancedOptions.requireOnlyNative`. */
+    word?: Extend.WordParseMetadata;
+    /** Document-level output from native PowerPoint parsing, including slides and comments. Only set when a PowerPoint file is parsed natively with `advancedOptions.requireOnlyNative`. */
+    presentation?: Extend.PresentationParseMetadata;
 }

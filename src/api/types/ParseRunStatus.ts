@@ -40,4 +40,10 @@ export interface ParseRunStatus {
      * **Availability:** Present when metadata was provided during creation.
      */
     metadata?: Extend.RunMetadata | null;
+    dataRetention?: Extend.DataRetentionState;
+    /**
+     * Whether this run reused cached parsed output. Read after the run completes.
+     * Cache hits consume zero parsing credits. This is false when output was not reused.
+     */
+    cacheHit: boolean;
 }

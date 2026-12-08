@@ -4,5 +4,5 @@ import type * as Extend from "../index";
 
 export interface ConditionalExtractStepRunStep extends Extend.WorkflowStepBase {
     /** The type of workflow step. Will always be `"CONDITIONAL_EXTRACT"` for this step run type. */
-    type?: "CONDITIONAL_EXTRACT";
+    type: "CONDITIONAL_EXTRACT";
 }

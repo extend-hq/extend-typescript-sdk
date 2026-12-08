@@ -15,6 +15,8 @@
  * * `"formula"` - Mathematical formulas and equations
  * * `"header"` - Page headers
  * * `"footer"` - Page footers
+ * * `"watermark"` - Watermarks. Native Word parsing only.
+ * * `"legend"` - Figure and table captions. Native Word parsing only.
  */
 export const BlockType = {
     Text: "text",
@@ -30,5 +32,7 @@ export const BlockType = {
     Formula: "formula",
     Header: "header",
     Footer: "footer",
+    Watermark: "watermark",
+    Legend: "legend",
 } as const;
 export type BlockType = (typeof BlockType)[keyof typeof BlockType] | string;

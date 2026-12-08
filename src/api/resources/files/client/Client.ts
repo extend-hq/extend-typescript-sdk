@@ -348,7 +348,7 @@ export class FilesClient {
      *
      * If an uploaded file is detected as a Word or PowerPoint document, it will be automatically converted to a PDF.
      *
-     * Supported file types can be found [here](https://docs.extend.ai/2026-02-09/general/supported-file-types).
+     * Supported file types can be found [here](https://docs.extend.ai/2026-02-09/general/supported-file-types). Files can be up to 250 MB.
      *
      * This endpoint requires multipart form encoding. Most HTTP clients will handle this encoding automatically (see the examples).
      *

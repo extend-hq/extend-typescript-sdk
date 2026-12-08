@@ -24,6 +24,8 @@ export interface Block {
      * * `"formula"` - Mathematical formulas and equations
      * * `"header"` - Page headers
      * * `"footer"` - Page footers
+     * * `"watermark"` - Watermarks. Native Word parsing only.
+     * * `"legend"` - Figure and table captions. Native Word parsing only.
      */
     type: Extend.BlockType;
     /** The textual content of the block formatted based on the target format. */
@@ -32,12 +34,16 @@ export interface Block {
     details: Extend.BlockDetails;
     /** Metadata about the block. */
     metadata: Extend.BlockMetadata;
-    /** An array of points defining the polygon that bounds the block. Omitted on blocks that carry a `source` anchor. */
+    /** An array of points defining the polygon that bounds the block. Omitted on blocks that carry a `source`, `wordSource`, or `presentationSource` anchor. */
     polygon?: Extend.BlockPolygonItem[];
-    /** A simplified bounding box for the block. Omitted on blocks that carry a `source` anchor. */
+    /** A simplified bounding box for the block. Omitted on blocks that carry a `source`, `wordSource`, or `presentationSource` anchor. */
     boundingBox?: Extend.BoundingBox;
     /** The byte range this block came from in the uploaded file, measured in the encoding reported by `output.metadata.sourceEncoding`. Replaces `polygon`/`boundingBox`. Only set for HTML input when `advancedOptions.htmlSourceAnchors` is enabled. */
     source?: Extend.BlockSource;
+    /** Where this block came from in the uploaded Word file. Replaces `polygon`/`boundingBox`. Only set when the file is parsed natively with `advancedOptions.requireOnlyNative` including `word`. */
+    wordSource?: Extend.WordBlockSource;
+    /** Where this block came from in the uploaded PowerPoint file. Replaces `polygon`/`boundingBox`. Only set when the file is parsed natively with `advancedOptions.requireOnlyNative` including `powerpoint`. */
+    presentationSource?: Extend.PresentationBlockSource;
     /** An array of child blocks. For example, a table block may contain table cell blocks as children when `blockOptions.tables.cellBlocksEnabled` is set to true. */
     children?: Extend.Block[];
 }

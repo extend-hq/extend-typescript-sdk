@@ -2,4 +2,4 @@
 
 import type * as Extend from "../index";
 
-export type MultiFileRunPackageFilesItem = Extend.FileFromUrl | Extend.FileFromId;
+export type MultiFileRunPackageFilesItem = Extend.MultifileFileFromUrl | Extend.MultifileFileFromId;

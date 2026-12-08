@@ -33,4 +33,10 @@ export interface SplitAdvancedOptions {
      * **Availability:** all `splitting_performance` versions and `splitting_light` >= 1.3.0
      */
     strictIdentifierModeEnabled?: boolean;
+    /**
+     * When enabled, returns a `confidence` level (`"low"`, `"medium"`, or `"high"`) on each split in `output.splits`. Adds +0.25 credits per page.
+     *
+     * **Availability:** Supported on `splitting_performance` >= 1.6.2 and `splitting_light` >= 1.5.0. On other splitter versions, this setting has no effect and is not billed.
+     */
+    confidenceScoringEnabled?: boolean;
 }

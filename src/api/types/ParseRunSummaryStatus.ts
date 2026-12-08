@@ -6,11 +6,13 @@
  * * `"PROCESSING"` - The file is still being processed
  * * `"PROCESSED"` - The file was successfully processed
  * * `"FAILED"` - The processing failed (see `failureReason` for details)
+ * * `"CANCELLED"` - The run was cancelled with `POST /parse_runs/{id}/cancel`
  */
 export const ParseRunSummaryStatus = {
     Pending: "PENDING",
     Processing: "PROCESSING",
     Processed: "PROCESSED",
     Failed: "FAILED",
+    Cancelled: "CANCELLED",
 } as const;
 export type ParseRunSummaryStatus = (typeof ParseRunSummaryStatus)[keyof typeof ParseRunSummaryStatus] | string;

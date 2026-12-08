@@ -277,6 +277,7 @@ describe("WorkflowRunsClient", () => {
                         pageCount: 30,
                         parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                     },
+                    dataRetention: { mode: "workspace_default", status: "available" },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -322,6 +323,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -369,6 +371,67 @@ describe("WorkflowRunsClient", () => {
                                                 polygon: [{ x: 10, y: 20 }],
                                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: { kind: "paragraph" },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -390,10 +453,56 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [{ slideIndex: 0 }],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [{ code: "code", message: "message" }],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: { processingTimeMs: 1234, pageCount: 5 },
-                            config: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                            config: {
+                                chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                                useCache: true,
+                            },
                             usage: {
                                 credits: 9,
                                 totalCredits: 15,
@@ -428,6 +537,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -526,6 +636,10 @@ describe("WorkflowRunsClient", () => {
                             endPage: 10,
                         },
                     },
+                    dataRetention: {
+                        mode: "workspace_default",
+                        status: "available",
+                    },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -571,6 +685,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -645,6 +760,69 @@ describe("WorkflowRunsClient", () => {
                                                     byteOffset: 30,
                                                     byteLength: 13,
                                                 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: {
+                                                        kind: "paragraph",
+                                                    },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -676,6 +854,66 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [
+                                            {
+                                                slideIndex: 0,
+                                            },
+                                        ],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [
+                                            {
+                                                code: "code",
+                                                message: "message",
+                                            },
+                                        ],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: {
@@ -689,6 +927,7 @@ describe("WorkflowRunsClient", () => {
                                         maxCharacters: 10000,
                                     },
                                 },
+                                useCache: true,
                             },
                             usage: {
                                 credits: 9,
@@ -724,6 +963,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -812,6 +1052,7 @@ describe("WorkflowRunsClient", () => {
                         pageCount: 30,
                         parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                     },
+                    dataRetention: { mode: "workspace_default", status: "available" },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -857,6 +1098,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -904,6 +1146,67 @@ describe("WorkflowRunsClient", () => {
                                                 polygon: [{ x: 10, y: 20 }],
                                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: { kind: "paragraph" },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -925,10 +1228,56 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [{ slideIndex: 0 }],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [{ code: "code", message: "message" }],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: { processingTimeMs: 1234, pageCount: 5 },
-                            config: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                            config: {
+                                chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                                useCache: true,
+                            },
                             usage: {
                                 credits: 9,
                                 totalCredits: 15,
@@ -963,6 +1312,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -1071,6 +1421,10 @@ describe("WorkflowRunsClient", () => {
                             endPage: 10,
                         },
                     },
+                    dataRetention: {
+                        mode: "workspace_default",
+                        status: "available",
+                    },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -1116,6 +1470,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -1190,6 +1545,69 @@ describe("WorkflowRunsClient", () => {
                                                     byteOffset: 30,
                                                     byteLength: 13,
                                                 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: {
+                                                        kind: "paragraph",
+                                                    },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -1221,6 +1639,66 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [
+                                            {
+                                                slideIndex: 0,
+                                            },
+                                        ],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [
+                                            {
+                                                code: "code",
+                                                message: "message",
+                                            },
+                                        ],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: {
@@ -1234,6 +1712,7 @@ describe("WorkflowRunsClient", () => {
                                         maxCharacters: 10000,
                                     },
                                 },
+                                useCache: true,
                             },
                             usage: {
                                 credits: 9,
@@ -1269,6 +1748,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -1532,6 +2012,7 @@ describe("WorkflowRunsClient", () => {
                         pageCount: 30,
                         parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                     },
+                    dataRetention: { mode: "workspace_default", status: "available" },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -1577,6 +2058,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -1624,6 +2106,67 @@ describe("WorkflowRunsClient", () => {
                                                 polygon: [{ x: 10, y: 20 }],
                                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: { kind: "paragraph" },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -1645,10 +2188,56 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [{ slideIndex: 0 }],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [{ code: "code", message: "message" }],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: { processingTimeMs: 1234, pageCount: 5 },
-                            config: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                            config: {
+                                chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                                useCache: true,
+                            },
                             usage: {
                                 credits: 9,
                                 totalCredits: 15,
@@ -1683,6 +2272,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -1773,6 +2363,10 @@ describe("WorkflowRunsClient", () => {
                             endPage: 10,
                         },
                     },
+                    dataRetention: {
+                        mode: "workspace_default",
+                        status: "available",
+                    },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -1818,6 +2412,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -1892,6 +2487,69 @@ describe("WorkflowRunsClient", () => {
                                                     byteOffset: 30,
                                                     byteLength: 13,
                                                 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: {
+                                                        kind: "paragraph",
+                                                    },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -1923,6 +2581,66 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [
+                                            {
+                                                slideIndex: 0,
+                                            },
+                                        ],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [
+                                            {
+                                                code: "code",
+                                                message: "message",
+                                            },
+                                        ],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: {
@@ -1936,6 +2654,7 @@ describe("WorkflowRunsClient", () => {
                                         maxCharacters: 10000,
                                     },
                                 },
+                                useCache: true,
                             },
                             usage: {
                                 credits: 9,
@@ -1971,6 +2690,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -2149,6 +2869,7 @@ describe("WorkflowRunsClient", () => {
                         pageCount: 30,
                         parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                     },
+                    dataRetention: { mode: "workspace_default", status: "available" },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -2194,6 +2915,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -2241,6 +2963,67 @@ describe("WorkflowRunsClient", () => {
                                                 polygon: [{ x: 10, y: 20 }],
                                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: { kind: "paragraph" },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -2262,10 +3045,56 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [{ slideIndex: 0 }],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [{ code: "code", message: "message" }],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: { processingTimeMs: 1234, pageCount: 5 },
-                            config: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                            config: {
+                                chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                                useCache: true,
+                            },
                             usage: {
                                 credits: 9,
                                 totalCredits: 15,
@@ -2300,6 +3129,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -2397,6 +3227,10 @@ describe("WorkflowRunsClient", () => {
                             endPage: 10,
                         },
                     },
+                    dataRetention: {
+                        mode: "workspace_default",
+                        status: "available",
+                    },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -2442,6 +3276,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -2516,6 +3351,69 @@ describe("WorkflowRunsClient", () => {
                                                     byteOffset: 30,
                                                     byteLength: 13,
                                                 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: {
+                                                        kind: "paragraph",
+                                                    },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -2547,6 +3445,66 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [
+                                            {
+                                                slideIndex: 0,
+                                            },
+                                        ],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [
+                                            {
+                                                code: "code",
+                                                message: "message",
+                                            },
+                                        ],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: {
@@ -2560,6 +3518,7 @@ describe("WorkflowRunsClient", () => {
                                         maxCharacters: 10000,
                                     },
                                 },
+                                useCache: true,
                             },
                             usage: {
                                 credits: 9,
@@ -2595,6 +3554,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -2989,6 +3949,7 @@ describe("WorkflowRunsClient", () => {
                         pageCount: 30,
                         parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                     },
+                    dataRetention: { mode: "workspace_default", status: "available" },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -3034,6 +3995,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -3081,6 +4043,67 @@ describe("WorkflowRunsClient", () => {
                                                 polygon: [{ x: 10, y: 20 }],
                                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: { kind: "paragraph" },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -3102,10 +4125,56 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [{ blockId: "blockId" }],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [{ slideIndex: 0 }],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [{ code: "code", message: "message" }],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: { processingTimeMs: 1234, pageCount: 5 },
-                            config: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                            config: {
+                                chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                                useCache: true,
+                            },
                             usage: {
                                 credits: 9,
                                 totalCredits: 15,
@@ -3140,6 +4209,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },
@@ -3230,6 +4300,10 @@ describe("WorkflowRunsClient", () => {
                             endPage: 10,
                         },
                     },
+                    dataRetention: {
+                        mode: "workspace_default",
+                        status: "available",
+                    },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
                 },
@@ -3275,6 +4349,7 @@ describe("WorkflowRunsClient", () => {
                         object: "workflow_step",
                         id: "step_xK9mLPqRtN3vS8wF5hB2cQ",
                         name: "Validate Invoice Total",
+                        type: "PARSE",
                     },
                     result: {
                         parseRun: {
@@ -3349,6 +4424,69 @@ describe("WorkflowRunsClient", () => {
                                                     byteOffset: 30,
                                                     byteLength: 13,
                                                 },
+                                                wordSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "word/document.xml",
+                                                            story: "body",
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    details: {
+                                                        kind: "paragraph",
+                                                    },
+                                                },
+                                                presentationSource: {
+                                                    refs: [
+                                                        {
+                                                            documentId: "documentId",
+                                                            nodeId: "nodeId",
+                                                            partName: "ppt/slides/slide1.xml",
+                                                            story: "slide",
+                                                            slideIndex: 0,
+                                                            slideId: "slideId",
+                                                            nodePath: [2, 0],
+                                                            offsetEncoding: "utf-16",
+                                                        },
+                                                    ],
+                                                    words: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    lines: [
+                                                        {
+                                                            content: "content",
+                                                            start: 1,
+                                                            end: 1,
+                                                            sourceRef: {
+                                                                documentId: "documentId",
+                                                                nodeId: "nodeId",
+                                                                partName: "ppt/slides/slide1.xml",
+                                                                story: "slide",
+                                                                slideIndex: 0,
+                                                                slideId: "slideId",
+                                                                nodePath: [2, 0],
+                                                                offsetEncoding: "utf-16",
+                                                            },
+                                                        },
+                                                    ],
+                                                    details: {},
+                                                },
                                             },
                                         ],
                                     },
@@ -3380,6 +4518,66 @@ describe("WorkflowRunsClient", () => {
                                         },
                                     ],
                                 },
+                                metadata: {
+                                    word: {
+                                        warnings: ["word_model_unsupported_asset"],
+                                        pageNumbering: "chunks",
+                                        comments: [
+                                            {
+                                                id: 1,
+                                                date: "2026-11-03T14:22:00Z",
+                                                blockIds: ["blockIds"],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                        revisions: [
+                                            {
+                                                id: "id",
+                                                kind: "insertion",
+                                                scope: "text",
+                                                sourceRefs: [
+                                                    {
+                                                        documentId: "documentId",
+                                                        nodeId: "nodeId",
+                                                        partName: "word/document.xml",
+                                                        story: "body",
+                                                        offsetEncoding: "utf-16",
+                                                    },
+                                                ],
+                                                targets: [
+                                                    {
+                                                        blockId: "blockId",
+                                                    },
+                                                ],
+                                            },
+                                        ],
+                                    },
+                                    presentation: {
+                                        slides: [
+                                            {
+                                                slideIndex: 0,
+                                            },
+                                        ],
+                                        comments: [
+                                            {
+                                                id: "id",
+                                                text: "text",
+                                                createdAt: "2026-11-03T14:22:00Z",
+                                                slideIndex: 1,
+                                            },
+                                        ],
+                                        warnings: [
+                                            {
+                                                code: "code",
+                                                message: "message",
+                                            },
+                                        ],
+                                    },
+                                },
                             },
                             outputUrl: "https://...",
                             metrics: {
@@ -3393,6 +4591,7 @@ describe("WorkflowRunsClient", () => {
                                         maxCharacters: 10000,
                                     },
                                 },
+                                useCache: true,
                             },
                             usage: {
                                 credits: 9,
@@ -3428,6 +4627,7 @@ describe("WorkflowRunsClient", () => {
                                     },
                                 ],
                             },
+                            cacheHit: false,
                         },
                     },
                 },

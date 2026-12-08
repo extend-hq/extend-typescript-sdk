@@ -8,6 +8,7 @@
  * * `diagram`: A schematic or diagram
  * * `logo`: A company or brand logo
  * * `other`: Any other type of figure
+ * * `model_3d`: A 3D model embedded in a Word document. Native Word parsing only; set regardless of figure classification.
  */
 export const FigureDetailsFigureType = {
     Other: "other",
@@ -15,5 +16,6 @@ export const FigureDetailsFigureType = {
     Image: "image",
     Diagram: "diagram",
     Logo: "logo",
+    Model3D: "model_3d",
 } as const;
 export type FigureDetailsFigureType = (typeof FigureDetailsFigureType)[keyof typeof FigureDetailsFigureType] | string;

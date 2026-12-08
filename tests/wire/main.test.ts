@@ -23,6 +23,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -48,6 +49,67 @@ describe("ExtendClient", () => {
                                 polygon: [{ x: 10, y: 20 }],
                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                wordSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "word/document.xml",
+                                            story: "body",
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    details: { kind: "paragraph" },
+                                },
+                                presentationSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "ppt/slides/slide1.xml",
+                                            story: "slide",
+                                            slideIndex: 0,
+                                            slideId: "slideId",
+                                            nodePath: [2, 0],
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    words: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    lines: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    details: {},
+                                },
                             },
                         ],
                     },
@@ -83,6 +145,40 @@ describe("ExtendClient", () => {
                         languages: [{ languageCode: "languageCode", confidence: 1.1, coverage: 1.1 }],
                         undeterminedCoverage: 1.1,
                     },
+                    word: {
+                        warnings: ["word_model_unsupported_asset"],
+                        pageNumbering: "chunks",
+                        comments: [
+                            {
+                                id: 1,
+                                date: "2026-11-03T14:22:00Z",
+                                blockIds: ["blockIds"],
+                                targets: [{ blockId: "blockId" }],
+                            },
+                        ],
+                        revisions: [
+                            {
+                                id: "id",
+                                kind: "insertion",
+                                scope: "text",
+                                sourceRefs: [
+                                    {
+                                        documentId: "documentId",
+                                        nodeId: "nodeId",
+                                        partName: "word/document.xml",
+                                        story: "body",
+                                        offsetEncoding: "utf-16",
+                                    },
+                                ],
+                                targets: [{ blockId: "blockId" }],
+                            },
+                        ],
+                    },
+                    presentation: {
+                        slides: [{ slideIndex: 0 }],
+                        comments: [{ id: "id", text: "text", createdAt: "2026-11-03T14:22:00Z", slideIndex: 1 }],
+                        warnings: [{ code: "code", message: "message" }],
+                    },
                 },
             },
             outputUrl: "https://...",
@@ -108,12 +204,14 @@ describe("ExtendClient", () => {
                     verticalGroupingThreshold: 1.1,
                     embedOcrInPdf: true,
                     alwaysConvertToPdf: true,
+                    requireOnlyNative: ["word", "powerpoint"],
                     htmlSourceAnchors: true,
                     returnSourceNodes: true,
                     enrichmentFormat: "xml",
                     imageConversionQuality: "high",
                     formattingDetection: [{ type: "change_tracking" }],
                 },
+                useCache: true,
             },
             usage: {
                 credits: 9,
@@ -143,6 +241,8 @@ describe("ExtendClient", () => {
                     },
                 ],
             },
+            dataRetention: { mode: "workspace_default", status: "available" },
+            cacheHit: false,
         };
         server
             .mockEndpoint()
@@ -178,6 +278,10 @@ describe("ExtendClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -232,6 +336,69 @@ describe("ExtendClient", () => {
                                     type: "html",
                                     byteOffset: 30,
                                     byteLength: 13,
+                                },
+                                wordSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "word/document.xml",
+                                            story: "body",
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    details: {
+                                        kind: "paragraph",
+                                    },
+                                },
+                                presentationSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "ppt/slides/slide1.xml",
+                                            story: "slide",
+                                            slideIndex: 0,
+                                            slideId: "slideId",
+                                            nodePath: [2, 0],
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    words: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    lines: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    details: {},
                                 },
                             },
                         ],
@@ -299,6 +466,64 @@ describe("ExtendClient", () => {
                         ],
                         undeterminedCoverage: 1.1,
                     },
+                    word: {
+                        warnings: ["word_model_unsupported_asset"],
+                        pageNumbering: "chunks",
+                        comments: [
+                            {
+                                id: 1,
+                                date: "2026-11-03T14:22:00Z",
+                                blockIds: ["blockIds"],
+                                targets: [
+                                    {
+                                        blockId: "blockId",
+                                    },
+                                ],
+                            },
+                        ],
+                        revisions: [
+                            {
+                                id: "id",
+                                kind: "insertion",
+                                scope: "text",
+                                sourceRefs: [
+                                    {
+                                        documentId: "documentId",
+                                        nodeId: "nodeId",
+                                        partName: "word/document.xml",
+                                        story: "body",
+                                        offsetEncoding: "utf-16",
+                                    },
+                                ],
+                                targets: [
+                                    {
+                                        blockId: "blockId",
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    presentation: {
+                        slides: [
+                            {
+                                slideIndex: 0,
+                            },
+                        ],
+                        comments: [
+                            {
+                                id: "id",
+                                text: "text",
+                                createdAt: "2026-11-03T14:22:00Z",
+                                slideIndex: 1,
+                            },
+                        ],
+                        warnings: [
+                            {
+                                code: "code",
+                                message: "message",
+                            },
+                        ],
+                    },
                 },
             },
             outputUrl: "https://...",
@@ -339,6 +564,7 @@ describe("ExtendClient", () => {
                     verticalGroupingThreshold: 1.1,
                     embedOcrInPdf: true,
                     alwaysConvertToPdf: true,
+                    requireOnlyNative: ["word", "powerpoint"],
                     htmlSourceAnchors: true,
                     returnSourceNodes: true,
                     enrichmentFormat: "xml",
@@ -349,6 +575,7 @@ describe("ExtendClient", () => {
                         },
                     ],
                 },
+                useCache: true,
             },
             usage: {
                 credits: 9,
@@ -384,6 +611,11 @@ describe("ExtendClient", () => {
                     },
                 ],
             },
+            dataRetention: {
+                mode: "workspace_default",
+                status: "available",
+            },
+            cacheHit: false,
         });
     });
 
@@ -595,6 +827,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -618,9 +851,11 @@ describe("ExtendClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -709,6 +944,10 @@ describe("ExtendClient", () => {
                         endPage: 10,
                     },
                 },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
+                },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -736,9 +975,11 @@ describe("ExtendClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -814,6 +1055,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -837,9 +1079,11 @@ describe("ExtendClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -919,6 +1163,10 @@ describe("ExtendClient", () => {
                         endPage: 10,
                     },
                 },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
+                },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -946,9 +1194,11 @@ describe("ExtendClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -1183,6 +1433,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -1207,6 +1458,7 @@ describe("ExtendClient", () => {
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -1314,6 +1566,10 @@ describe("ExtendClient", () => {
                         endPage: 10,
                     },
                 },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
+                },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -1342,6 +1598,7 @@ describe("ExtendClient", () => {
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -1631,6 +1888,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -1745,6 +2003,10 @@ describe("ExtendClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -1883,6 +2145,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -2007,6 +2270,10 @@ describe("ExtendClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -2384,7 +2651,9 @@ describe("ExtendClient", () => {
                             { start: 1, end: 10 },
                             { start: 20, end: 30 },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             extractor: {
@@ -2413,6 +2682,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -2427,8 +2697,13 @@ describe("ExtendClient", () => {
                         pageCount: 30,
                         parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                     },
+                    dataRetention: { mode: "workspace_default", status: "available" },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
+                    pageRanges: [
+                        { start: 1, end: 10 },
+                        { start: 20, end: 30 },
+                    ],
                 },
             ],
             parseRunId: "pr_Xj8mK2pL9nR4vT7qY5wZ",
@@ -2611,7 +2886,9 @@ describe("ExtendClient", () => {
                                 end: 30,
                             },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             extractor: {
@@ -2649,6 +2926,10 @@ describe("ExtendClient", () => {
                         endPage: 10,
                     },
                 },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
+                },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -2669,8 +2950,22 @@ describe("ExtendClient", () => {
                             endPage: 10,
                         },
                     },
+                    dataRetention: {
+                        mode: "workspace_default",
+                        status: "available",
+                    },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
+                    pageRanges: [
+                        {
+                            start: 1,
+                            end: 10,
+                        },
+                        {
+                            start: 20,
+                            end: 30,
+                        },
+                    ],
                 },
             ],
             parseRunId: "pr_Xj8mK2pL9nR4vT7qY5wZ",
@@ -2918,8 +3213,8 @@ describe("ExtendClient", () => {
             reviewed: false,
             edited: false,
             config: {
-                baseProcessor: "classification_standard",
-                baseVersion: "3.2.0",
+                baseProcessor: "classification_instant",
+                baseVersion: "1.2.0",
                 classifications: [
                     {
                         id: "my_unique_id",
@@ -2949,7 +3244,9 @@ describe("ExtendClient", () => {
                             { start: 1, end: 10 },
                             { start: 20, end: 30 },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -2962,6 +3259,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -3095,8 +3393,8 @@ describe("ExtendClient", () => {
             reviewed: false,
             edited: false,
             config: {
-                baseProcessor: "classification_standard",
-                baseVersion: "3.2.0",
+                baseProcessor: "classification_instant",
+                baseVersion: "1.2.0",
                 classifications: [
                     {
                         id: "my_unique_id",
@@ -3143,7 +3441,9 @@ describe("ExtendClient", () => {
                                 end: 30,
                             },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -3161,6 +3461,10 @@ describe("ExtendClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -3504,6 +3808,7 @@ describe("ExtendClient", () => {
                     ],
                     pageOverlapEnabled: true,
                     strictIdentifierModeEnabled: true,
+                    confidenceScoringEnabled: true,
                 },
                 parseConfig: {
                     target: "markdown",
@@ -3515,7 +3820,9 @@ describe("ExtendClient", () => {
                             { start: 1, end: 10 },
                             { start: 20, end: 30 },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -3528,6 +3835,7 @@ describe("ExtendClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -3701,6 +4009,7 @@ describe("ExtendClient", () => {
                     ],
                     pageOverlapEnabled: true,
                     strictIdentifierModeEnabled: true,
+                    confidenceScoringEnabled: true,
                 },
                 parseConfig: {
                     target: "markdown",
@@ -3723,7 +4032,9 @@ describe("ExtendClient", () => {
                                 end: 30,
                             },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -3741,6 +4052,10 @@ describe("ExtendClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",

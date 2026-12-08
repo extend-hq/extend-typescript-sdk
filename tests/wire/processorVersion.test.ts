@@ -22,7 +22,7 @@ describe("ProcessorVersionClient", () => {
                     version: "draft",
                     config: {
                         type: "CLASSIFY",
-                        baseVersion: "3.2.0",
+                        baseVersion: "1.2.0",
                         classifications: [
                             {
                                 id: "my_unique_id",
@@ -39,7 +39,10 @@ describe("ProcessorVersionClient", () => {
                                 { start: 20, end: 30 },
                             ],
                         },
-                        parser: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                        parser: {
+                            chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                            useCache: true,
+                        },
                     },
                     createdAt: "2024-03-21T15:30:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
@@ -68,7 +71,7 @@ describe("ProcessorVersionClient", () => {
                     version: "draft",
                     config: {
                         type: "CLASSIFY",
-                        baseVersion: "3.2.0",
+                        baseVersion: "1.2.0",
                         classifications: [
                             {
                                 id: "my_unique_id",
@@ -98,6 +101,7 @@ describe("ProcessorVersionClient", () => {
                                     maxCharacters: 10000,
                                 },
                             },
+                            useCache: true,
                         },
                     },
                     createdAt: "2024-03-21T15:30:00Z",
@@ -177,8 +181,8 @@ describe("ProcessorVersionClient", () => {
                 version: "draft",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -195,7 +199,10 @@ describe("ProcessorVersionClient", () => {
                             { start: 20, end: 30 },
                         ],
                     },
-                    parser: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                    parser: {
+                        chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                        useCache: true,
+                    },
                 },
                 createdAt: "2024-03-21T15:30:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -225,8 +232,8 @@ describe("ProcessorVersionClient", () => {
                 version: "draft",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -256,6 +263,7 @@ describe("ProcessorVersionClient", () => {
                                 maxCharacters: 10000,
                             },
                         },
+                        useCache: true,
                     },
                 },
                 createdAt: "2024-03-21T15:30:00Z",
@@ -322,8 +330,8 @@ describe("ProcessorVersionClient", () => {
                 version: "draft",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -340,7 +348,10 @@ describe("ProcessorVersionClient", () => {
                             { start: 20, end: 30 },
                         ],
                     },
-                    parser: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                    parser: {
+                        chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                        useCache: true,
+                    },
                 },
                 createdAt: "2024-03-21T15:30:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -367,8 +378,8 @@ describe("ProcessorVersionClient", () => {
                 version: "draft",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -398,6 +409,7 @@ describe("ProcessorVersionClient", () => {
                                 maxCharacters: 10000,
                             },
                         },
+                        useCache: true,
                     },
                 },
                 createdAt: "2024-03-21T15:30:00Z",

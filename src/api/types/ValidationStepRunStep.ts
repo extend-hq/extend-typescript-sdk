@@ -4,5 +4,5 @@ import type * as Extend from "../index";
 
 export interface ValidationStepRunStep extends Extend.WorkflowStepBase {
     /** The type of workflow step. Will always be `"VALIDATION"` for this step run type. */
-    type?: "VALIDATION";
+    type: "VALIDATION";
 }

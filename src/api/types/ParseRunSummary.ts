@@ -30,6 +30,7 @@ export interface ParseRunSummary {
      * * `"PROCESSING"` - The file is still being processed
      * * `"PROCESSED"` - The file was successfully processed
      * * `"FAILED"` - The processing failed (see `failureReason` for details)
+     * * `"CANCELLED"` - The run was cancelled with `POST /parse_runs/{id}/cancel`
      */
     status: Extend.ParseRunSummaryStatus;
     /**
@@ -80,6 +81,12 @@ export interface ParseRunSummary {
      * **Availability:** Present when `status` is `"PROCESSED"`, the run was created after October 7, 2025, and the customer is on the current billing system.
      */
     usage: Extend.RunUsageSummary | null;
+    dataRetention?: Extend.DataRetentionState;
     createdAt: Extend.CreatedAt;
     updatedAt: Extend.UpdatedAt;
+    /**
+     * Whether this run reused cached parsed output. Read after the run completes.
+     * Cache hits consume zero parsing credits. This is false when output was not reused.
+     */
+    cacheHit: boolean;
 }

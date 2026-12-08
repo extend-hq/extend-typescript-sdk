@@ -7,8 +7,8 @@ export interface ClassifyOutput {
     id: string;
     /** The type of classification */
     type: string;
-    /** A value between 0 and 1 indicating the model's confidence in the classification, where 1 represents maximum confidence */
+    /** A value between 0 and 1 indicating the model's confidence in the classification, where 1 represents maximum confidence. Included by default on `classification_instant` and `classification_standard` (>= 1.2.0). */
     confidence: number;
-    /** Additional insights about the classification decision */
+    /** Additional insights about the classification decision, when available */
     insights: Extend.Insight[];
 }
