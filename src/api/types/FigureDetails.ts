@@ -8,8 +8,10 @@ import type * as Extend from "../index";
 export interface FigureDetails {
     /** Indicates this is a figure details object */
     type: "figure_details";
-    /** URL to the clipped/segmented figure image. Only set if the option `figureImageClippingEnabled` in the input is `true`, which it is by default. */
+    /** URL to the clipped/segmented figure image. Only set if the option `figureImageClippingEnabled` in the input is `true`, which it is by default. For native Word and PowerPoint parsing, the image embedded in the source file. */
     imageUrl?: string;
+    /** URL to a rendered preview of the figure, for embedded images that browsers can't display directly, such as EMF or WMF metafiles. Native Word and PowerPoint parsing only. */
+    previewImageUrl?: string;
     /**
      * The refined type of figure - only set when figure classification and summarization is enabled. Possible values:
      *
@@ -18,6 +20,11 @@ export interface FigureDetails {
      * * `diagram`: A schematic or diagram
      * * `logo`: A company or brand logo
      * * `other`: Any other type of figure
+     * * `model_3d`: A 3D model embedded in a Word document. Native Word parsing only; set regardless of figure classification.
      */
     figureType?: Extend.FigureDetailsFigureType;
+    /** URL to the 3D model embedded in the source document, as a binary glTF (`.glb`) file. Native Word parsing only; set when `figureType` is `model_3d`, in which case `imageUrl` and `previewImageUrl` are not set. */
+    modelUrl?: string;
+    /** How the 3D model is placed in the source document. Native Word parsing only; set when `figureType` is `model_3d`. */
+    modelScene?: Extend.FigureDetailsModelScene;
 }

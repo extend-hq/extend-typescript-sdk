@@ -41,8 +41,10 @@ describe("ParseRunsClient", () => {
                     metadata: { key: "value" },
                     metrics: { processingTimeMs: 1234, pageCount: 5 },
                     usage: { credits: 9, totalCredits: 15 },
+                    dataRetention: { mode: "workspace_default", status: "available" },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
+                    cacheHit: false,
                 },
             ],
             nextPageToken: "xK9mLPqRtN3vS8wF5hB2cQ==:zWvUxYjM4nKpL7aDgE9HbTcR2mAyX3/Q+CNkfBSw1dZ=",
@@ -92,8 +94,13 @@ describe("ParseRunsClient", () => {
                         credits: 9,
                         totalCredits: 15,
                     },
+                    dataRetention: {
+                        mode: "workspace_default",
+                        status: "available",
+                    },
                     createdAt: "2024-03-21T16:45:00Z",
                     updatedAt: "2024-03-21T16:45:00Z",
+                    cacheHit: false,
                 },
             ],
             nextPageToken: "xK9mLPqRtN3vS8wF5hB2cQ==:zWvUxYjM4nKpL7aDgE9HbTcR2mAyX3/Q+CNkfBSw1dZ=",
@@ -214,6 +221,7 @@ describe("ParseRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -239,6 +247,67 @@ describe("ParseRunsClient", () => {
                                 polygon: [{ x: 10, y: 20 }],
                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                wordSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "word/document.xml",
+                                            story: "body",
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    details: { kind: "paragraph" },
+                                },
+                                presentationSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "ppt/slides/slide1.xml",
+                                            story: "slide",
+                                            slideIndex: 0,
+                                            slideId: "slideId",
+                                            nodePath: [2, 0],
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    words: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    lines: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    details: {},
+                                },
                             },
                         ],
                     },
@@ -274,6 +343,40 @@ describe("ParseRunsClient", () => {
                         languages: [{ languageCode: "languageCode", confidence: 1.1, coverage: 1.1 }],
                         undeterminedCoverage: 1.1,
                     },
+                    word: {
+                        warnings: ["word_model_unsupported_asset"],
+                        pageNumbering: "chunks",
+                        comments: [
+                            {
+                                id: 1,
+                                date: "2026-11-03T14:22:00Z",
+                                blockIds: ["blockIds"],
+                                targets: [{ blockId: "blockId" }],
+                            },
+                        ],
+                        revisions: [
+                            {
+                                id: "id",
+                                kind: "insertion",
+                                scope: "text",
+                                sourceRefs: [
+                                    {
+                                        documentId: "documentId",
+                                        nodeId: "nodeId",
+                                        partName: "word/document.xml",
+                                        story: "body",
+                                        offsetEncoding: "utf-16",
+                                    },
+                                ],
+                                targets: [{ blockId: "blockId" }],
+                            },
+                        ],
+                    },
+                    presentation: {
+                        slides: [{ slideIndex: 0 }],
+                        comments: [{ id: "id", text: "text", createdAt: "2026-11-03T14:22:00Z", slideIndex: 1 }],
+                        warnings: [{ code: "code", message: "message" }],
+                    },
                 },
             },
             outputUrl: "https://...",
@@ -299,12 +402,14 @@ describe("ParseRunsClient", () => {
                     verticalGroupingThreshold: 1.1,
                     embedOcrInPdf: true,
                     alwaysConvertToPdf: true,
+                    requireOnlyNative: ["word", "powerpoint"],
                     htmlSourceAnchors: true,
                     returnSourceNodes: true,
                     enrichmentFormat: "xml",
                     imageConversionQuality: "high",
                     formattingDetection: [{ type: "change_tracking" }],
                 },
+                useCache: true,
             },
             usage: {
                 credits: 9,
@@ -334,6 +439,8 @@ describe("ParseRunsClient", () => {
                     },
                 ],
             },
+            dataRetention: { mode: "workspace_default", status: "available" },
+            cacheHit: false,
         };
         server
             .mockEndpoint()
@@ -369,6 +476,10 @@ describe("ParseRunsClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -423,6 +534,69 @@ describe("ParseRunsClient", () => {
                                     type: "html",
                                     byteOffset: 30,
                                     byteLength: 13,
+                                },
+                                wordSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "word/document.xml",
+                                            story: "body",
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    details: {
+                                        kind: "paragraph",
+                                    },
+                                },
+                                presentationSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "ppt/slides/slide1.xml",
+                                            story: "slide",
+                                            slideIndex: 0,
+                                            slideId: "slideId",
+                                            nodePath: [2, 0],
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    words: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    lines: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    details: {},
                                 },
                             },
                         ],
@@ -490,6 +664,64 @@ describe("ParseRunsClient", () => {
                         ],
                         undeterminedCoverage: 1.1,
                     },
+                    word: {
+                        warnings: ["word_model_unsupported_asset"],
+                        pageNumbering: "chunks",
+                        comments: [
+                            {
+                                id: 1,
+                                date: "2026-11-03T14:22:00Z",
+                                blockIds: ["blockIds"],
+                                targets: [
+                                    {
+                                        blockId: "blockId",
+                                    },
+                                ],
+                            },
+                        ],
+                        revisions: [
+                            {
+                                id: "id",
+                                kind: "insertion",
+                                scope: "text",
+                                sourceRefs: [
+                                    {
+                                        documentId: "documentId",
+                                        nodeId: "nodeId",
+                                        partName: "word/document.xml",
+                                        story: "body",
+                                        offsetEncoding: "utf-16",
+                                    },
+                                ],
+                                targets: [
+                                    {
+                                        blockId: "blockId",
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    presentation: {
+                        slides: [
+                            {
+                                slideIndex: 0,
+                            },
+                        ],
+                        comments: [
+                            {
+                                id: "id",
+                                text: "text",
+                                createdAt: "2026-11-03T14:22:00Z",
+                                slideIndex: 1,
+                            },
+                        ],
+                        warnings: [
+                            {
+                                code: "code",
+                                message: "message",
+                            },
+                        ],
+                    },
                 },
             },
             outputUrl: "https://...",
@@ -530,6 +762,7 @@ describe("ParseRunsClient", () => {
                     verticalGroupingThreshold: 1.1,
                     embedOcrInPdf: true,
                     alwaysConvertToPdf: true,
+                    requireOnlyNative: ["word", "powerpoint"],
                     htmlSourceAnchors: true,
                     returnSourceNodes: true,
                     enrichmentFormat: "xml",
@@ -540,6 +773,7 @@ describe("ParseRunsClient", () => {
                         },
                     ],
                 },
+                useCache: true,
             },
             usage: {
                 credits: 9,
@@ -575,6 +809,11 @@ describe("ParseRunsClient", () => {
                     },
                 ],
             },
+            dataRetention: {
+                mode: "workspace_default",
+                status: "available",
+            },
+            cacheHit: false,
         });
     });
 
@@ -780,6 +1019,7 @@ describe("ParseRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -805,6 +1045,67 @@ describe("ParseRunsClient", () => {
                                 polygon: [{ x: 10, y: 20 }],
                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                wordSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "word/document.xml",
+                                            story: "body",
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    details: { kind: "paragraph" },
+                                },
+                                presentationSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "ppt/slides/slide1.xml",
+                                            story: "slide",
+                                            slideIndex: 0,
+                                            slideId: "slideId",
+                                            nodePath: [2, 0],
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    words: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    lines: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    details: {},
+                                },
                             },
                         ],
                     },
@@ -840,6 +1141,40 @@ describe("ParseRunsClient", () => {
                         languages: [{ languageCode: "languageCode", confidence: 1.1, coverage: 1.1 }],
                         undeterminedCoverage: 1.1,
                     },
+                    word: {
+                        warnings: ["word_model_unsupported_asset"],
+                        pageNumbering: "chunks",
+                        comments: [
+                            {
+                                id: 1,
+                                date: "2026-11-03T14:22:00Z",
+                                blockIds: ["blockIds"],
+                                targets: [{ blockId: "blockId" }],
+                            },
+                        ],
+                        revisions: [
+                            {
+                                id: "id",
+                                kind: "insertion",
+                                scope: "text",
+                                sourceRefs: [
+                                    {
+                                        documentId: "documentId",
+                                        nodeId: "nodeId",
+                                        partName: "word/document.xml",
+                                        story: "body",
+                                        offsetEncoding: "utf-16",
+                                    },
+                                ],
+                                targets: [{ blockId: "blockId" }],
+                            },
+                        ],
+                    },
+                    presentation: {
+                        slides: [{ slideIndex: 0 }],
+                        comments: [{ id: "id", text: "text", createdAt: "2026-11-03T14:22:00Z", slideIndex: 1 }],
+                        warnings: [{ code: "code", message: "message" }],
+                    },
                 },
             },
             outputUrl: "https://...",
@@ -865,12 +1200,14 @@ describe("ParseRunsClient", () => {
                     verticalGroupingThreshold: 1.1,
                     embedOcrInPdf: true,
                     alwaysConvertToPdf: true,
+                    requireOnlyNative: ["word", "powerpoint"],
                     htmlSourceAnchors: true,
                     returnSourceNodes: true,
                     enrichmentFormat: "xml",
                     imageConversionQuality: "high",
                     formattingDetection: [{ type: "change_tracking" }],
                 },
+                useCache: true,
             },
             usage: {
                 credits: 9,
@@ -900,6 +1237,8 @@ describe("ParseRunsClient", () => {
                     },
                 ],
             },
+            dataRetention: { mode: "workspace_default", status: "available" },
+            cacheHit: false,
         };
         server
             .mockEndpoint()
@@ -929,6 +1268,10 @@ describe("ParseRunsClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -983,6 +1326,69 @@ describe("ParseRunsClient", () => {
                                     type: "html",
                                     byteOffset: 30,
                                     byteLength: 13,
+                                },
+                                wordSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "word/document.xml",
+                                            story: "body",
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    details: {
+                                        kind: "paragraph",
+                                    },
+                                },
+                                presentationSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "ppt/slides/slide1.xml",
+                                            story: "slide",
+                                            slideIndex: 0,
+                                            slideId: "slideId",
+                                            nodePath: [2, 0],
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    words: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    lines: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    details: {},
                                 },
                             },
                         ],
@@ -1050,6 +1456,64 @@ describe("ParseRunsClient", () => {
                         ],
                         undeterminedCoverage: 1.1,
                     },
+                    word: {
+                        warnings: ["word_model_unsupported_asset"],
+                        pageNumbering: "chunks",
+                        comments: [
+                            {
+                                id: 1,
+                                date: "2026-11-03T14:22:00Z",
+                                blockIds: ["blockIds"],
+                                targets: [
+                                    {
+                                        blockId: "blockId",
+                                    },
+                                ],
+                            },
+                        ],
+                        revisions: [
+                            {
+                                id: "id",
+                                kind: "insertion",
+                                scope: "text",
+                                sourceRefs: [
+                                    {
+                                        documentId: "documentId",
+                                        nodeId: "nodeId",
+                                        partName: "word/document.xml",
+                                        story: "body",
+                                        offsetEncoding: "utf-16",
+                                    },
+                                ],
+                                targets: [
+                                    {
+                                        blockId: "blockId",
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    presentation: {
+                        slides: [
+                            {
+                                slideIndex: 0,
+                            },
+                        ],
+                        comments: [
+                            {
+                                id: "id",
+                                text: "text",
+                                createdAt: "2026-11-03T14:22:00Z",
+                                slideIndex: 1,
+                            },
+                        ],
+                        warnings: [
+                            {
+                                code: "code",
+                                message: "message",
+                            },
+                        ],
+                    },
                 },
             },
             outputUrl: "https://...",
@@ -1090,6 +1554,7 @@ describe("ParseRunsClient", () => {
                     verticalGroupingThreshold: 1.1,
                     embedOcrInPdf: true,
                     alwaysConvertToPdf: true,
+                    requireOnlyNative: ["word", "powerpoint"],
                     htmlSourceAnchors: true,
                     returnSourceNodes: true,
                     enrichmentFormat: "xml",
@@ -1100,6 +1565,7 @@ describe("ParseRunsClient", () => {
                         },
                     ],
                 },
+                useCache: true,
             },
             usage: {
                 credits: 9,
@@ -1135,6 +1601,11 @@ describe("ParseRunsClient", () => {
                     },
                 ],
             },
+            dataRetention: {
+                mode: "workspace_default",
+                status: "available",
+            },
+            cacheHit: false,
         });
     });
 
@@ -1367,6 +1838,7 @@ describe("ParseRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -1392,6 +1864,67 @@ describe("ParseRunsClient", () => {
                                 polygon: [{ x: 10, y: 20 }],
                                 boundingBox: { left: 10, top: 10, right: 20, bottom: 20 },
                                 source: { type: "html", byteOffset: 30, byteLength: 13 },
+                                wordSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "word/document.xml",
+                                            story: "body",
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    details: { kind: "paragraph" },
+                                },
+                                presentationSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "ppt/slides/slide1.xml",
+                                            story: "slide",
+                                            slideIndex: 0,
+                                            slideId: "slideId",
+                                            nodePath: [2, 0],
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    words: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    lines: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    details: {},
+                                },
                             },
                         ],
                     },
@@ -1427,6 +1960,40 @@ describe("ParseRunsClient", () => {
                         languages: [{ languageCode: "languageCode", confidence: 1.1, coverage: 1.1 }],
                         undeterminedCoverage: 1.1,
                     },
+                    word: {
+                        warnings: ["word_model_unsupported_asset"],
+                        pageNumbering: "chunks",
+                        comments: [
+                            {
+                                id: 1,
+                                date: "2026-11-03T14:22:00Z",
+                                blockIds: ["blockIds"],
+                                targets: [{ blockId: "blockId" }],
+                            },
+                        ],
+                        revisions: [
+                            {
+                                id: "id",
+                                kind: "insertion",
+                                scope: "text",
+                                sourceRefs: [
+                                    {
+                                        documentId: "documentId",
+                                        nodeId: "nodeId",
+                                        partName: "word/document.xml",
+                                        story: "body",
+                                        offsetEncoding: "utf-16",
+                                    },
+                                ],
+                                targets: [{ blockId: "blockId" }],
+                            },
+                        ],
+                    },
+                    presentation: {
+                        slides: [{ slideIndex: 0 }],
+                        comments: [{ id: "id", text: "text", createdAt: "2026-11-03T14:22:00Z", slideIndex: 1 }],
+                        warnings: [{ code: "code", message: "message" }],
+                    },
                 },
             },
             outputUrl: "https://...",
@@ -1452,12 +2019,14 @@ describe("ParseRunsClient", () => {
                     verticalGroupingThreshold: 1.1,
                     embedOcrInPdf: true,
                     alwaysConvertToPdf: true,
+                    requireOnlyNative: ["word", "powerpoint"],
                     htmlSourceAnchors: true,
                     returnSourceNodes: true,
                     enrichmentFormat: "xml",
                     imageConversionQuality: "high",
                     formattingDetection: [{ type: "change_tracking" }],
                 },
+                useCache: true,
             },
             usage: {
                 credits: 9,
@@ -1487,6 +2056,8 @@ describe("ParseRunsClient", () => {
                     },
                 ],
             },
+            dataRetention: { mode: "workspace_default", status: "available" },
+            cacheHit: false,
         };
         server
             .mockEndpoint()
@@ -1516,6 +2087,10 @@ describe("ParseRunsClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -1570,6 +2145,69 @@ describe("ParseRunsClient", () => {
                                     type: "html",
                                     byteOffset: 30,
                                     byteLength: 13,
+                                },
+                                wordSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "word/document.xml",
+                                            story: "body",
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    details: {
+                                        kind: "paragraph",
+                                    },
+                                },
+                                presentationSource: {
+                                    refs: [
+                                        {
+                                            documentId: "documentId",
+                                            nodeId: "nodeId",
+                                            partName: "ppt/slides/slide1.xml",
+                                            story: "slide",
+                                            slideIndex: 0,
+                                            slideId: "slideId",
+                                            nodePath: [2, 0],
+                                            offsetEncoding: "utf-16",
+                                        },
+                                    ],
+                                    words: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    lines: [
+                                        {
+                                            content: "content",
+                                            start: 1,
+                                            end: 1,
+                                            sourceRef: {
+                                                documentId: "documentId",
+                                                nodeId: "nodeId",
+                                                partName: "ppt/slides/slide1.xml",
+                                                story: "slide",
+                                                slideIndex: 0,
+                                                slideId: "slideId",
+                                                nodePath: [2, 0],
+                                                offsetEncoding: "utf-16",
+                                            },
+                                        },
+                                    ],
+                                    details: {},
                                 },
                             },
                         ],
@@ -1637,6 +2275,64 @@ describe("ParseRunsClient", () => {
                         ],
                         undeterminedCoverage: 1.1,
                     },
+                    word: {
+                        warnings: ["word_model_unsupported_asset"],
+                        pageNumbering: "chunks",
+                        comments: [
+                            {
+                                id: 1,
+                                date: "2026-11-03T14:22:00Z",
+                                blockIds: ["blockIds"],
+                                targets: [
+                                    {
+                                        blockId: "blockId",
+                                    },
+                                ],
+                            },
+                        ],
+                        revisions: [
+                            {
+                                id: "id",
+                                kind: "insertion",
+                                scope: "text",
+                                sourceRefs: [
+                                    {
+                                        documentId: "documentId",
+                                        nodeId: "nodeId",
+                                        partName: "word/document.xml",
+                                        story: "body",
+                                        offsetEncoding: "utf-16",
+                                    },
+                                ],
+                                targets: [
+                                    {
+                                        blockId: "blockId",
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    presentation: {
+                        slides: [
+                            {
+                                slideIndex: 0,
+                            },
+                        ],
+                        comments: [
+                            {
+                                id: "id",
+                                text: "text",
+                                createdAt: "2026-11-03T14:22:00Z",
+                                slideIndex: 1,
+                            },
+                        ],
+                        warnings: [
+                            {
+                                code: "code",
+                                message: "message",
+                            },
+                        ],
+                    },
                 },
             },
             outputUrl: "https://...",
@@ -1677,6 +2373,7 @@ describe("ParseRunsClient", () => {
                     verticalGroupingThreshold: 1.1,
                     embedOcrInPdf: true,
                     alwaysConvertToPdf: true,
+                    requireOnlyNative: ["word", "powerpoint"],
                     htmlSourceAnchors: true,
                     returnSourceNodes: true,
                     enrichmentFormat: "xml",
@@ -1687,6 +2384,7 @@ describe("ParseRunsClient", () => {
                         },
                     ],
                 },
+                useCache: true,
             },
             usage: {
                 credits: 9,
@@ -1722,6 +2420,11 @@ describe("ParseRunsClient", () => {
                     },
                 ],
             },
+            dataRetention: {
+                mode: "workspace_default",
+                status: "available",
+            },
+            cacheHit: false,
         });
     });
 

@@ -10,6 +10,10 @@ export interface TableCellDetails {
     type: "table_cell_details";
     rowIndex: number;
     columnIndex: number;
+    /** The number of rows this cell spans. Set on cells from native Word and PowerPoint parsing. */
+    rowSpan?: number;
+    /** The number of columns this cell spans. Set on cells from native Word and PowerPoint parsing. */
+    columnSpan?: number;
     /** Source spreadsheet cell or range in A1 notation, such as `B2` or `A1:C1` for a merged cell. Only set for Excel table cells when `advancedOptions.excelIncludeCellMetadata` is enabled. */
     cellReference?: string;
     /** Source spreadsheet formula text with a leading `=`, when the cell has a formula. Only set for Excel table cells when `advancedOptions.excelIncludeCellMetadata` is enabled. */

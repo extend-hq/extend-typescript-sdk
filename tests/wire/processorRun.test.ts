@@ -99,8 +99,8 @@ describe("ProcessorRunClient", () => {
                 type: "CLASSIFY",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -117,7 +117,10 @@ describe("ProcessorRunClient", () => {
                             { start: 20, end: 30 },
                         ],
                     },
-                    parser: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                    parser: {
+                        chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                        useCache: true,
+                    },
                 },
                 initialOutput: { value: { key: "value" }, metadata: { key: { logprobsConfidence: null } } },
                 reviewedOutput: { value: { key: "value" }, metadata: { key: { logprobsConfidence: null } } },
@@ -222,8 +225,8 @@ describe("ProcessorRunClient", () => {
                 type: "CLASSIFY",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -253,6 +256,7 @@ describe("ProcessorRunClient", () => {
                                 maxCharacters: 10000,
                             },
                         },
+                        useCache: true,
                     },
                 },
                 initialOutput: {
@@ -444,8 +448,8 @@ describe("ProcessorRunClient", () => {
                 type: "CLASSIFY",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -462,7 +466,10 @@ describe("ProcessorRunClient", () => {
                             { start: 20, end: 30 },
                         ],
                     },
-                    parser: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                    parser: {
+                        chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                        useCache: true,
+                    },
                 },
                 initialOutput: { value: { key: "value" }, metadata: { key: { logprobsConfidence: null } } },
                 reviewedOutput: { value: { key: "value" }, metadata: { key: { logprobsConfidence: null } } },
@@ -564,8 +571,8 @@ describe("ProcessorRunClient", () => {
                 type: "CLASSIFY",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -595,6 +602,7 @@ describe("ProcessorRunClient", () => {
                                 maxCharacters: 10000,
                             },
                         },
+                        useCache: true,
                     },
                 },
                 initialOutput: {
@@ -799,8 +807,8 @@ describe("ProcessorRunClient", () => {
                 type: "CLASSIFY",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -817,7 +825,10 @@ describe("ProcessorRunClient", () => {
                             { start: 20, end: 30 },
                         ],
                     },
-                    parser: { chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } } },
+                    parser: {
+                        chunkingStrategy: { options: { minCharacters: 500, maxCharacters: 10000 } },
+                        useCache: true,
+                    },
                 },
                 initialOutput: { value: { key: "value" }, metadata: { key: { logprobsConfidence: null } } },
                 reviewedOutput: { value: { key: "value" }, metadata: { key: { logprobsConfidence: null } } },
@@ -919,8 +930,8 @@ describe("ProcessorRunClient", () => {
                 type: "CLASSIFY",
                 config: {
                     type: "CLASSIFY",
-                    baseProcessor: "classification_performance",
-                    baseVersion: "3.2.0",
+                    baseProcessor: "classification_instant",
+                    baseVersion: "1.2.0",
                     classifications: [
                         {
                             id: "my_unique_id",
@@ -950,6 +961,7 @@ describe("ProcessorRunClient", () => {
                                 maxCharacters: 10000,
                             },
                         },
+                        useCache: true,
                     },
                 },
                 initialOutput: {

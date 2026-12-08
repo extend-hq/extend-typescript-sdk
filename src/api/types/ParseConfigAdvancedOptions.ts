@@ -46,8 +46,21 @@ export interface ParseConfigAdvancedOptions {
     embedOcrInPdf?: boolean;
     /** Options for returning raw OCR data in the response. Words and lines are independent opt-ins and both default to false. */
     returnOcr?: Extend.ParseConfigAdvancedOptionsReturnOcr;
-    /** Whether to convert supported file types (images, Word documents, PowerPoint, Excel, HTML) to PDF before parsing. This can improve parsing quality for some file types and ensures spatial output with bounding boxes. Cannot be combined with `htmlSourceAnchors`. */
+    /** Whether to convert supported file types (images, Word documents, PowerPoint, Excel, HTML) to PDF before parsing. This can improve parsing quality for some file types and ensures spatial output with bounding boxes. Cannot be combined with `htmlSourceAnchors`. Takes precedence over `requireOnlyNative`. */
     alwaysConvertToPdf?: boolean;
+    /**
+     * Office formats to parse natively from the source file instead of converting to PDF first. Word and PowerPoint files are converted to PDF by default.
+     *
+     * * `word`: `.docx`, `.docm`, `.dotx`, `.dotm`, `.doc`, and `.dot` files.
+     * * `powerpoint`: `.pptx` and `.ppt` files.
+     *
+     * Natively parsed blocks carry a `wordSource` or `presentationSource` object that points back into the source file, in place of `polygon` and `boundingBox`, and `output.metadata` includes a `word` or `presentation` object. Word comments are always returned; Word tracked changes are returned when `formattingDetection` includes `change_tracking`. With `returnOcr.words` or `returnOcr.lines`, word and line ranges are returned on each block's source object rather than under `output.ocr`.
+     *
+     * Ignored when `alwaysConvertToPdf` is `true`. Runs that set `pageRanges` on a natively parsed file fail with `INVALID_CONFIG_OPTIONS`. Other file types are unaffected.
+     *
+     * See [Native Word and PowerPoint parsing](https://docs.extend.ai/2026-02-09/parsing/response-format#native-word-and-powerpoint-parsing) for the response shape.
+     */
+    requireOnlyNative?: Extend.ParseConfigAdvancedOptionsRequireOnlyNativeItem[];
     /** HTML only. Whether to anchor each block to the byte range it came from in the uploaded file, returned as `source` on the block in place of `polygon`/`boundingBox`. Files must be UTF-8 or Windows-1252 encoded. Cannot be combined with `alwaysConvertToPdf`. */
     htmlSourceAnchors?: boolean;
     /** HTML only. Whether to include word-level source anchors under `output.source.nodes`, the text-format counterpart to `returnOcr.words`. Requires `htmlSourceAnchors`. */

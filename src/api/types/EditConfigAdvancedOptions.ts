@@ -6,12 +6,28 @@
 export interface EditConfigAdvancedOptions {
     /** Whether to parse table regions as arrays of objects. Defaults to `false`. */
     tableParsingEnabled?: boolean;
-    /** Whether to flatten PDF forms after editing (makes form fields non-editable). Defaults to `true` for Edit `1.0.0` and `0.0.1`, and `false` for `1.0.0-beta`. */
+    /** Whether to flatten PDF forms after editing (makes form fields non-editable). Defaults to `true` for Edit `1.0.0` and `0.0.1`, and `false` for `1.0.0-beta`. When `preserveSignatureValidity` is enabled, defaults to `false` if omitted. Flattening signed or append-only PDFs is not supported in preservation mode. */
     flattenPdf?: boolean;
+    /**
+     * When enabled, attempts to preserve existing digital signature validity on signed or append-only PDFs. Requires Edit engine `1.0.0-beta` or later. Defaults to `false`, allowing edits that may invalidate existing signatures.
+     *
+     * Form filling is limited to existing compatible fields: set `extend_edit:source_acroform.fieldName` on each schema property to identify its existing PDF field. Matching schema field names are also supported. Missing text, choice, checkbox, and table fields are not created; incompatible edits may be skipped, and the run fails with `INVALID_OPTIONS` if all requested fields are blocked. New signatures may still be added where permitted.
+     *
+     * Defaults `flattenPdf` to `false` when omitted. On signed or append-only PDFs, explicitly setting `flattenPdf: true` fails with `INVALID_OPTIONS`. PDFs certified to permit no changes, or PDFs that cannot be saved incrementally, also fail in this mode.
+     */
+    preserveSignatureValidity?: boolean;
     /** Whether to represent radio groups as enums so only one option can be selected. Defaults to `true` for Edit `1.0.0` and `1.0.0-beta`, and `false` for `0.0.1`. */
     radioEnumsEnabled?: boolean;
     /** If enabled, only native AcroForm from the PDF will be imported and used in the schema (skips object detection). Defaults to false. */
     nativeFieldsOnly?: boolean;
     /** When enabled and no `config.schema` is supplied, reads requirements explicitly stated in the form and adds supported root-level JSON Schema conditional validation rules to the generated schema. If generated edit values do not satisfy the rules, the Edit run fails with `SCHEMA_VALIDATION_ERROR`. Has no effect when a schema is supplied. Defaults to `false`. */
     conditionalGenerationEnabled?: boolean;
+    /**
+     * Refine generated field names and descriptions for consistency across the document. Custom instructions can nest related fields into objects and combine eligible checkbox or radio options into a single-choice enum. Adds processing latency.
+     *
+     * Requires Edit engine `1.0.0` or later; disabled on earlier engines, including `1.0.0-beta`. If omitted, uses the organization default (off unless enabled for the organization). Explicit `true` or `false` overrides that default on supported engines.
+     *
+     * Applies only when generating a schema automatically; has no effect when `config.schema` is supplied. Use `config.schemaGenerationInstructions` to guide refinement.
+     */
+    advancedSchemaRefinementEnabled?: boolean;
 }

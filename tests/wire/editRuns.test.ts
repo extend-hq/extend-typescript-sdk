@@ -229,6 +229,7 @@ describe("EditRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -252,9 +253,11 @@ describe("EditRunsClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -343,6 +346,10 @@ describe("EditRunsClient", () => {
                         endPage: 10,
                     },
                 },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
+                },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -370,9 +377,11 @@ describe("EditRunsClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -448,6 +457,7 @@ describe("EditRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -471,9 +481,11 @@ describe("EditRunsClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -553,6 +565,10 @@ describe("EditRunsClient", () => {
                         endPage: 10,
                     },
                 },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
+                },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -580,9 +596,11 @@ describe("EditRunsClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -810,6 +828,7 @@ describe("EditRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -833,9 +852,11 @@ describe("EditRunsClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {
@@ -912,6 +933,10 @@ describe("EditRunsClient", () => {
                         endPage: 10,
                     },
                 },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
+                },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -939,9 +964,11 @@ describe("EditRunsClient", () => {
                 advancedOptions: {
                     tableParsingEnabled: true,
                     flattenPdf: true,
+                    preserveSignatureValidity: true,
                     radioEnumsEnabled: true,
                     nativeFieldsOnly: true,
                     conditionalGenerationEnabled: true,
+                    advancedSchemaRefinementEnabled: true,
                 },
             },
             output: {

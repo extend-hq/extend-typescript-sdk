@@ -8,6 +8,6 @@ import type * as Extend from "../index";
  * Exactly one of `file` or `package` must be provided on a request — they are mutually exclusive.
  */
 export interface MultiFileRunPackage {
-    /** The files to extract from. Each entry can be a URL or an existing Extend file ID. */
+    /** The files to extract from. Each entry can be a URL or an existing Extend file ID, and may carry its own `pageRanges`. */
     files: Extend.MultiFileRunPackageFilesItem[];
 }

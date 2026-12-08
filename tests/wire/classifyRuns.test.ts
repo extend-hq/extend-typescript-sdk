@@ -278,8 +278,8 @@ describe("ClassifyRunsClient", () => {
             reviewed: false,
             edited: false,
             config: {
-                baseProcessor: "classification_standard",
-                baseVersion: "3.2.0",
+                baseProcessor: "classification_instant",
+                baseVersion: "1.2.0",
                 classifications: [
                     {
                         id: "my_unique_id",
@@ -309,7 +309,9 @@ describe("ClassifyRunsClient", () => {
                             { start: 1, end: 10 },
                             { start: 20, end: 30 },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -322,6 +324,7 @@ describe("ClassifyRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -439,8 +442,8 @@ describe("ClassifyRunsClient", () => {
             reviewed: false,
             edited: false,
             config: {
-                baseProcessor: "classification_standard",
-                baseVersion: "3.2.0",
+                baseProcessor: "classification_instant",
+                baseVersion: "1.2.0",
                 classifications: [
                     {
                         id: "my_unique_id",
@@ -487,7 +490,9 @@ describe("ClassifyRunsClient", () => {
                                 end: 30,
                             },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -505,6 +510,10 @@ describe("ClassifyRunsClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -777,8 +786,8 @@ describe("ClassifyRunsClient", () => {
             reviewed: false,
             edited: false,
             config: {
-                baseProcessor: "classification_standard",
-                baseVersion: "3.2.0",
+                baseProcessor: "classification_instant",
+                baseVersion: "1.2.0",
                 classifications: [
                     {
                         id: "my_unique_id",
@@ -808,7 +817,9 @@ describe("ClassifyRunsClient", () => {
                             { start: 1, end: 10 },
                             { start: 20, end: 30 },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -821,6 +832,7 @@ describe("ClassifyRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -930,8 +942,8 @@ describe("ClassifyRunsClient", () => {
             reviewed: false,
             edited: false,
             config: {
-                baseProcessor: "classification_standard",
-                baseVersion: "3.2.0",
+                baseProcessor: "classification_instant",
+                baseVersion: "1.2.0",
                 classifications: [
                     {
                         id: "my_unique_id",
@@ -978,7 +990,9 @@ describe("ClassifyRunsClient", () => {
                                 end: 30,
                             },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -996,6 +1010,10 @@ describe("ClassifyRunsClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
@@ -1343,8 +1361,8 @@ describe("ClassifyRunsClient", () => {
             reviewed: false,
             edited: false,
             config: {
-                baseProcessor: "classification_standard",
-                baseVersion: "3.2.0",
+                baseProcessor: "classification_instant",
+                baseVersion: "1.2.0",
                 classifications: [
                     {
                         id: "my_unique_id",
@@ -1374,7 +1392,9 @@ describe("ClassifyRunsClient", () => {
                             { start: 1, end: 10 },
                             { start: 20, end: 30 },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -1387,6 +1407,7 @@ describe("ClassifyRunsClient", () => {
                     pageCount: 30,
                     parentSplit: { id: "id", type: "Invoice", identifier: "other_2_9", startPage: 1, endPage: 10 },
                 },
+                dataRetention: { mode: "workspace_default", status: "available" },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",
             },
@@ -1496,8 +1517,8 @@ describe("ClassifyRunsClient", () => {
             reviewed: false,
             edited: false,
             config: {
-                baseProcessor: "classification_standard",
-                baseVersion: "3.2.0",
+                baseProcessor: "classification_instant",
+                baseVersion: "1.2.0",
                 classifications: [
                     {
                         id: "my_unique_id",
@@ -1544,7 +1565,9 @@ describe("ClassifyRunsClient", () => {
                                 end: 30,
                             },
                         ],
+                        requireOnlyNative: ["word", "powerpoint"],
                     },
+                    useCache: true,
                 },
             },
             file: {
@@ -1562,6 +1585,10 @@ describe("ClassifyRunsClient", () => {
                         startPage: 1,
                         endPage: 10,
                     },
+                },
+                dataRetention: {
+                    mode: "workspace_default",
+                    status: "available",
                 },
                 createdAt: "2024-03-21T16:45:00Z",
                 updatedAt: "2024-03-21T16:45:00Z",

@@ -1,5 +1,5 @@
 {
-    "cliVersion": "5.41.0",
+    "cliVersion": "5.216.0",
     "generatorName": "fernapi/fern-typescript-sdk",
     "generatorVersion": "3.46.3",
     "generatorConfig": {
@@ -39,6 +39,6 @@
             "homepage": "https://docs.extend.ai/sdks"
         }
     },
-    "originGitCommit": "11470b89de905a0bf820829832659273a9845e5b",
-    "sdkVersion": "2.5.0"
+    "originGitCommit": "7decc4126527b957397a475935264a7ce2a2cc87",
+    "sdkVersion": "2.6.0"
 }
