@@ -44,6 +44,7 @@ function createMockParseRun(
     outputUrl: null,
     metrics: null,
     usage: null,
+    cacheHit: false,
     ...overrides,
   };
 }
